@@ -4,6 +4,26 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-14
+
+### Added
+
+- Optional frozen profiles selected at process start with `ENDLESS_PROFILE=memory|skill|both` and
+  `ENDLESS_SUITE=math|broken|tcs|prl` (both must be set; leave unset for normal desktop behavior).
+  `memory` mounts the stable 0.2-line context manager; `both` mounts the V12 joint context manager
+  with direct advice delivery disabled. `skill` mounts no context manager.
+- `profiles/` in the package carries the selected implementations and the suite-specific PRL
+  instruction; `ENDLESS_V12_SKILLS` can point at an authorized complete 41-card library, and
+  auxiliary usage for the profiles is recorded under `DSH_HOME/context-manager/profile-usage.jsonl`.
+- Documentation for the environment switches and privacy notes in the README/README.zh.
+
+### Notes
+
+- Default behavior with `ENDLESS_PROFILE` unset is unchanged. Only the 34 redistributable cards are
+  shipped; the seven restricted cards remain outside the public package and their owner's license
+  governs them. Profiles are frozen benchmark configurations, not a claim that the public package
+  reproduces the internal full-library results.
+
 ## [0.2.2] - 2026-12-14
 
 ### Changed

@@ -1,3 +1,6 @@
+import { selection } from './profiles/selection.js'
+import { apply as stable } from './profiles/stable/index.js'
+import { apply as joint } from './profiles/joint/index.js'
 /**
  * dsh-context-manager: session-scoped long-horizon context management.
  *
@@ -163,6 +166,11 @@ function activeRuntime() {
  * @param config bundle row configuration.
  */
 export function apply(ctx, config) {
+  const selected = selection()
+  if (selected) {
+    if (selected.mode === 'skill') return
+    return (selected.mode === 'both' ? joint : stable)(ctx, config)
+  }
   const resolved = resolveConfig(config)
   const runtime = new ContextManagerRuntime({ ctx, config: resolved, prompts: loadPrompts() })
   const scopedAgents = new WeakSet()

@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | npm 包 | `endless-memory` |
-| 版本 | 0.2.2 |
+| 版本 | 0.2.3 |
 | 许可证 | MIT |
 | DSH 引擎 | `>=0.2.1-rc.5 <0.3`（含预发布版本） |
 | Node.js | `>=24.9.0` |
@@ -104,7 +104,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # 在本仓库的一个检出目录中
-dsh plugin --profile endless-test add ./endless-memory-0.2.2.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.3.tgz
 ```
 
 然后在该 profile 的 `dsh.profile.bundles` 中加入 `"endless-memory"`（或在 Plugins
@@ -362,3 +362,13 @@ npm pack --dry-run --json               # 检查发布的文件列表
 ## 许可证
 
 MIT。见 [LICENSE](LICENSE)。
+
+## 可选的固定版本模式
+
+在新 DSH 进程启动前设置环境变量，并安装配套的两个 Endless 包。不设置 ENDLESS_PROFILE 时保留原桌面行为。
+
+- ENDLESS_PROFILE 可选 memory（稳定版 Memory 单开）、skill（V12 Skill 单开）、both（V12 联合版）。显式模式优先于 Skill 初始开关。请使用独立配置，并保持所选插件启用。
+- ENDLESS_SUITE 可选 math、broken、tcs、prl。前两项共用卡库，PRL 使用专用指令。
+- ENDLESS_V12_SKILLS 可指向已获授权的 41 张 V12 完整卡库绝对路径。公开包仅有 34 张，未包含缺少再分发许可的 7 张。完整卡库成绩不能用于宣称精简版成绩。
+
+启用 Memory 后，会话内容可能发送至配置的模型服务。辅助模型的用量和模型元数据记录在 DSH_HOME/context-manager/profile-usage.jsonl。实验应使用独立的 DSH_HOME。清除以上变量并重启即可恢复原模式。

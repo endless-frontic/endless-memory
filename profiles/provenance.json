@@ -1,0 +1,13 @@
+{
+  "stable": "b2a9edc1eb2ae48f9ab47569d02c3bae2319b6819d28df021323b9234c81dda3",
+  "joint": "0fba10309b9e12f5aa7a4fe8fff1478571014c4fc981818d4a69154dc8c357f2",
+  "skill": "024e04bf50998f367205e3d0e54e6515701ff0d4ff81327bae48dc7efe88f912",
+  "archives": {
+    "memory_sha256": "575bd37c1f59046cc85746345b972a1f7a7b87bdba387e2be83f98a264c2eab2",
+    "skill_sha256": {
+      "math": "81b03eeff948ffbae674ab4730f4bf31ce55a2826e4c430f7c0f986c2047ccaf",
+      "tcs": "6a45fe8f1195daf0b9f1cf68dc50d467bfa067f4d29e758b581510787d9cbf8f",
+      "prl": "5aff80b0394a1a4e824fcb736182a2c08521687974c7697551c938a929940fa5"
+    }
+  }
+}
