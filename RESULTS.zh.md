@@ -19,7 +19,7 @@ DSH 是采用原生压缩的标准 harness。
 该成本数字可能低估真实增幅。
 
 同一报告中的其他配置汇总于
-[完整结果表](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)：
+[完整结果表](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)：
 组合配置在 BrokenArxiv0926 上达到 65.41%，在 PRL-Bench 上达到 88.85%，而 BrokenArxiv
 的单项最高分归功于仅使用 skill 的配置。
 
@@ -32,7 +32,7 @@ DSH 是采用原生压缩的标准 harness。
 
 ## 复现 / 更多
 
-- [完整技术报告（PDF）](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
-- [完整报告摘录](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
-- [基准冻结溯源](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
-- [在 DSH 中安装与启用](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
+- [完整技术报告（PDF）](https://github.com/endless-frontic/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
+- [完整报告摘录](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
+- [基准冻结溯源](https://github.com/endless-frontic/endless-plugins/blob/main/reports/standalone-20261211.md)
+- [在 DSH 中安装与启用](https://github.com/endless-frontic/endless-plugins/blob/main/reports/installing-in-dsh.md)

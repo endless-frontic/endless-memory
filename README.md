@@ -57,7 +57,7 @@ relative gain**, including ArxivMath accuracy 45.28% → 54.0% and TCSExam mean 
 The evaluation used the internal 0.1-line bundle; this public package is not guaranteed to reproduce
 those numbers. Summary and caveats are in [RESULTS.md](RESULTS.md); the full four-configuration
 table is in
-[the technical-report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
+[the technical-report excerpt](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
 
 ## Requirements
 
@@ -83,7 +83,7 @@ after the profile package manager installs it, and applies its
    (`@deepseek-ai/dsh-experimental-plugin-market-bundle`) in the Plugins page if
    it is not already on.
 2. In **Plugins → Discover**, add the index URL
-   `https://libertywing.github.io/endless-plugins/market-index.json`.
+   `https://endless-frontic.github.io/endless-plugins/market-index.json`.
 3. Search **Endless Context Manager** and choose **Install**. Installing a market bundle
    also selects it in `dsh.profile.bundles`.
 

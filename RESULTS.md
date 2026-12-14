@@ -19,7 +19,7 @@ The same excerpt reports estimated cost per task rising by **18.7%**; background
 fully itemized in the logs, so the cost figure can understate the true increase.
 
 Other configurations in the same report are summarized in
-[the full results table](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md):
+[the full results table](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md):
 the combined configuration reaches 65.41% on BrokenArxiv0926 and 88.85% on PRL-Bench, while the
 skill-only configuration is credited with the standalone BrokenArxiv high score.
 
@@ -33,7 +33,7 @@ skill-only configuration is credited with the standalone BrokenArxiv high score.
 
 ## Reproduce / more
 
-- [Full technical report (PDF)](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
-- [Full report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
-- [Benchmark freeze provenance](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
-- [Install and enable in DSH](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
+- [Full technical report (PDF)](https://github.com/endless-frontic/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
+- [Full report excerpt](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
+- [Benchmark freeze provenance](https://github.com/endless-frontic/endless-plugins/blob/main/reports/standalone-20261211.md)
+- [Install and enable in DSH](https://github.com/endless-frontic/endless-plugins/blob/main/reports/installing-in-dsh.md)

@@ -50,7 +50,7 @@ construction、PRL-Bench）上，以相同的 **DeepSeek-V4.1-Flash** 基线配�
 
 该评估使用的是内部 0.1 系列 bundle；本公开包不保证能复现这些数字。摘要与注意事项见
 [RESULTS.md](RESULTS.md)；完整的四配置表格见
-[技术报告摘录](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)。
+[技术报告摘录](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)。
 
 ## 环境要求
 
@@ -74,7 +74,7 @@ construction、PRL-Bench）上，以相同的 **DeepSeek-V4.1-Flash** 基线配�
    （`@deepseek-ai/dsh-experimental-plugin-market-bundle`）尚未启用，请在插件
    （Plugins）页面启用它。
 2. 在 **Plugins → Discover** 中添加索引 URL
-   `https://libertywing.github.io/endless-plugins/market-index.json`。
+   `https://endless-frontic.github.io/endless-plugins/market-index.json`。
 3. 搜索 **Endless Context Manager** 并选择 **Install**。安装市场 bundle 同时也会在
    `dsh.profile.bundles` 中选中它。
 

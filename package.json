@@ -41,11 +41,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/libertywing/endless-memory.git"
+    "url": "https://github.com/endless-frontic/endless-memory.git"
   },
-  "homepage": "https://github.com/libertywing/endless-memory#readme",
+  "homepage": "https://github.com/endless-frontic/endless-memory#readme",
   "bugs": {
-    "url": "https://github.com/libertywing/endless-memory/issues"
+    "url": "https://github.com/endless-frontic/endless-memory/issues"
   },
   "publishConfig": {
     "access": "public"
