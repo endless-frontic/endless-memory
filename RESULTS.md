@@ -3,7 +3,7 @@
 English | [中文](RESULTS.zh.md)
 
 Excerpt of the December 2026 *Endless Frontier* technical report
-“Runtime Parallel Context Managing and Skill Routing for Long-Horizon Agents”, for the
+“Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents”, for the
 context-manager configuration only. All configurations run DeepSeek-V4.1-Flash at maximum reasoning
 effort; DSH is the standard harness with native compaction.
 
@@ -33,6 +33,7 @@ skill-only configuration is credited with the standalone BrokenArxiv high score.
 
 ## Reproduce / more
 
+- [Full technical report (PDF)](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
 - [Full report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
 - [Benchmark freeze provenance](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
 - [Install and enable in DSH](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)

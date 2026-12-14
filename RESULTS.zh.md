@@ -3,7 +3,7 @@
 [English](RESULTS.md) | 中文
 
 2026 年 12 月 *Endless Frontier* 技术报告
-“Runtime Parallel Context Managing and Skill Routing for Long-Horizon Agents”的摘录，
+“Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents”的摘录，
 仅涵盖 context-manager 这一配置。所有配置均以最大推理力度运行 DeepSeek-V4.1-Flash；
 DSH 是采用原生压缩的标准 harness。
 
@@ -32,6 +32,7 @@ DSH 是采用原生压缩的标准 harness。
 
 ## 复现 / 更多
 
+- [完整技术报告（PDF）](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
 - [完整报告摘录](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
 - [基准冻结溯源](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
 - [在 DSH 中安装与启用](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
