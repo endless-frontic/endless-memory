@@ -1,4 +1,4 @@
-# Context Manager
+# Endless Context Manager
 
 Session-scoped long-horizon memory and reversible context pruning for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
@@ -12,7 +12,7 @@ state lives on disk.
 | | |
 |---|---|
 | npm package | `endless-memory` |
-| version | 0.2.1 |
+| version | 0.2.2 |
 | license | MIT |
 | DSH engine | `>=0.2.1-rc.5 <0.3` (prereleases included) |
 | Node.js | `>=24.9.0` |
@@ -47,13 +47,15 @@ pruning pass; they never publish one.
 ## Reported effect
 
 A December 2026 technical report evaluated the context-manager design against the same
-**DeepSeek-V4.1-Flash** baseline with native DSH compaction. Across BrokenArxiv0926, ArxivMath 0926,
-and TCSExam construction it reports a **14.2% mean relative gain**, including ArxivMath accuracy
-45.28% → 54.0% and TCSExam mean reward 0.8013 → 0.8991, at an estimated **+6.0% cost per task**.
+**DeepSeek-V4.1-Flash** baseline with native DSH compaction on four benchmarks
+(BrokenArxiv0926, ArxivMath 0926, TCSExam construction, PRL-Bench). It reports a **11.6% mean
+relative gain**, including ArxivMath accuracy 45.28% → 54.0% and TCSExam mean reward
+0.8013 → 0.8991, at an estimated **+18.7% cost per task**.
 
-The evaluation used the internal 0.1-line bundle; this public 0.2.x package is not guaranteed to
-reproduce those numbers. The full excerpt, caveats, and the evaluation setup are in
-[the report](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
+The evaluation used the internal 0.1-line bundle; this public package is not guaranteed to reproduce
+those numbers. Summary and caveats are in [RESULTS.md](RESULTS.md); the full four-configuration
+table is in
+[the technical-report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
 
 ## Requirements
 
@@ -80,7 +82,7 @@ after the profile package manager installs it, and applies its
    it is not already on.
 2. In **Plugins → Discover**, add the index URL
    `https://libertywing.github.io/endless-plugins/market-index.json`.
-3. Search **Endless Memory** and choose **Install**. Installing a market bundle
+3. Search **Endless Context Manager** and choose **Install**. Installing a market bundle
    also selects it in `dsh.profile.bundles`.
 
 ### Install from npm (direct)
@@ -110,7 +112,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # in a checkout of this repository
-dsh plugin --profile endless-test add ./endless-memory-0.2.1.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.2.tgz
 ```
 
 Then add `"endless-memory"` to that profile's `dsh.profile.bundles` (or enable it
@@ -224,7 +226,7 @@ body
 
 ## Privacy and data handling
 
-Endless Memory works on the session's model-visible history. Read this before
+Endless Context Manager works on the session's model-visible history. Read this before
 enabling it on sensitive work.
 
 - **Model calls.** The curator, adviser, and pruner send truncated session content

@@ -24,7 +24,7 @@ business days. Please allow time for a coordinated fix before public disclosure.
 
 ## Data handling
 
-Endless Memory reads the current session's model-visible history and its note
+Endless Context Manager reads the current session's model-visible history and its note
 directory, then sends truncated session content to the **configured model
 provider** for three kinds of auxiliary call:
 

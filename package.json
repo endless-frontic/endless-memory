@@ -1,6 +1,6 @@
 {
   "name": "endless-memory",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Session-scoped long-horizon memory for DeepSeek Harness: editable Markdown notes, background curation and advice, and reversible context pruning with recoverable archives.",
   "keywords": [
     "dsh",
@@ -30,6 +30,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "RESULTS.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
