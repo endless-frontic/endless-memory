@@ -1,5 +1,7 @@
 # Endless Context Manager
 
+English | [中文](README.zh.md)
+
 Session-scoped long-horizon memory and reversible context pruning for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
 

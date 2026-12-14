@@ -1,5 +1,7 @@
 # Reported results — Endless Context Manager
 
+English | [中文](RESULTS.zh.md)
+
 Excerpt of the December 2026 *Endless Frontier* technical report
 “Runtime Parallel Context Managing and Skill Routing for Long-Horizon Agents”, for the
 context-manager configuration only. All configurations run DeepSeek-V4.1-Flash at maximum reasoning
