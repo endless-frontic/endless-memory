@@ -4,6 +4,28 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-18
+
+### Added
+
+- DSH 0.3.0-rc.4 support: the engine range now includes `^0.3.0-rc.4` alongside
+  the supported `0.2.x` releases.
+
+### Fixed
+
+- Context pruning now protects DSH 0.3 `system/message` and `developer/message`
+  surface nodes. Cuts spanning or covering those nodes are rejected instead of
+  attempting to replace host-owned context; the pruner input marks them as
+  protected. This avoids failed replacements against the protected system
+  prompt node and silent loss of system/developer context.
+- The surface fallback for older builds now includes message-like system and
+  developer events, so they remain protected without a surface projection.
+
+### Tests
+
+- The smoke suite covers protected system surface nodes, including rejection of
+  cuts spanning them.
+
 ## [0.2.3] - 2026-12-14
 
 ### Added

@@ -14,9 +14,9 @@ state lives on disk.
 | | |
 |---|---|
 | npm package | `endless-memory` |
-| version | 0.2.3 |
+| version | 0.2.4 |
 | license | MIT |
-| DSH engine | `>=0.2.1-rc.5 <0.3` (prereleases included) |
+| DSH engine | `>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4` (prereleases included) |
 | Node.js | `>=24.9.0` |
 | runtime dependencies | none (Node built-ins and relative imports only) |
 | plugin row id | `endless-memory` |
@@ -61,10 +61,12 @@ table is in
 
 ## Requirements
 
-- DSH `0.2.1-rc.5` or later within the `0.2` line. The declared `engines.dsh` range
-  is checked by DSH's plugin manager with prerelease versions included, so it
-  accepts `0.2.1-rc.5`, `0.2.1`, `0.2.2-rc.1`, `0.2.2-rc.5`, `0.2.2`, and later `0.2.x`
-  releases, and rejects `0.1.x` and `0.3.x`.
+- DSH `0.2.1-rc.5` or later within the `0.2` line, or DSH `0.3.0-rc.4` or later
+  within the `0.3` line. The declared `engines.dsh` range
+  (`>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`) is checked by DSH's plugin manager with
+  prerelease versions included. It accepts the supported `0.2.x` releases and
+  `0.3.0-rc.4`+, and rejects `0.1.x`. On DSH 0.3, system and developer surface
+  messages are protected from pruning replacements.
 - Node.js `>=24.9.0` (the DSH runtime requirement).
 - A configured auxiliary model route. Background passes use the session's default
   model unless `provider` / `model` are set in the plugin config.
@@ -114,7 +116,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # in a checkout of this repository
-dsh plugin --profile endless-test add ./endless-memory-0.2.3.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.4.tgz
 ```
 
 Then add `"endless-memory"` to that profile's `dsh.profile.bundles` (or enable it
