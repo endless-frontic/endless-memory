@@ -13,9 +13,9 @@
 | | |
 |---|---|
 | npm 包 | `endless-memory` |
-| 版本 | 0.2.3 |
+| 版本 | 0.2.4 |
 | 许可证 | MIT |
-| DSH 引擎 | `>=0.2.1-rc.5 <0.3`（含预发布版本） |
+| DSH 引擎 | `>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`（含预发布版本） |
 | Node.js | `>=24.9.0` |
 | 运行时依赖 | 无（仅使用 Node 内置模块与相对导入） |
 | 插件行 id | `endless-memory` |
@@ -54,10 +54,11 @@ construction、PRL-Bench）上，以相同的 **DeepSeek-V4.1-Flash** 基线配�
 
 ## 环境要求
 
-- DSH `0.2.1-rc.5` 或更高版本，且处于 `0.2` 系列之内。声明的 `engines.dsh` 范围由
-  DSH 的插件管理器校验，预发布版本也包含在内，因此它接受 `0.2.1-rc.5`、`0.2.1`、
-  `0.2.2-rc.1`、`0.2.2-rc.5`、`0.2.2` 以及后续的 `0.2.x` 版本，并拒绝 `0.1.x` 与
-  `0.3.x`。
+- DSH `0.2.1-rc.5` 或更高版本，且处于 `0.2` 系列之内；或 DSH `0.3.0-rc.4` 或更高版本，
+  且处于 `0.3` 系列之内。声明的 `engines.dsh` 范围（`>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`）
+  由 DSH 的插件管理器校验，预发布版本也包含在内。它接受受支持的 `0.2.x` 版本与
+  `0.3.0-rc.4`+，拒绝 `0.1.x`。在 DSH 0.3 上，system 与 developer 的 surface 消息
+  不会被裁剪替换覆盖。
 - Node.js `>=24.9.0`（DSH 运行时要求）。
 - 已配置的辅助模型路由。除非在插件配置中设置了 `provider` / `model`，否则后台执行
   使用会话的默认模型。
@@ -104,7 +105,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # 在本仓库的一个检出目录中
-dsh plugin --profile endless-test add ./endless-memory-0.2.3.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.4.tgz
 ```
 
 然后在该 profile 的 `dsh.profile.bundles` 中加入 `"endless-memory"`（或在 Plugins

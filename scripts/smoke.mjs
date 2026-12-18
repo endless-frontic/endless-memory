@@ -78,6 +78,20 @@ function addAssistant(session, text) {
   }, { surfaceOp: 'append' })
 }
 
+/** A DSH 0.3 system/developer surface node; these are protected from pruning. */
+function addSystemContext(session, text) {
+  const seq = session.events.length
+  const event = {
+    type: 'system/message',
+    seq,
+    time: Date.now(),
+    data: { message: { role: 'system', content: [{ type: 'text', text }] } },
+  }
+  session.events.push(event)
+  session.surface.nodes.push(seq)
+  return event
+}
+
 /** An assistant message that emitted a tool call and is awaiting its result. */
 function addAssistantToolCall(session, callId) {
   return session.append('assistant/message', {
@@ -179,11 +193,11 @@ async function main() {
 
   // Plan validation: humans, tail, overlap, and byte reduction.
   const items = [
-    { index: 0, seq: 0, role: 'user', human: true, chars: 100 },
-    { index: 1, seq: 1, role: 'assistant', human: false, chars: 100 },
-    { index: 2, seq: 2, role: 'tool', human: false, chars: 100 },
-    { index: 3, seq: 3, role: 'assistant', human: false, chars: 100 },
-    { index: 4, seq: 4, role: 'assistant', human: false, chars: 100 },
+    { index: 0, seq: 0, role: 'user', human: true, prunable: true, chars: 100 },
+    { index: 1, seq: 1, role: 'assistant', human: false, prunable: true, chars: 100 },
+    { index: 2, seq: 2, role: 'tool', human: false, prunable: true, chars: 100 },
+    { index: 3, seq: 3, role: 'assistant', human: false, prunable: true, chars: 100 },
+    { index: 4, seq: 4, role: 'assistant', human: false, prunable: true, chars: 100 },
   ]
   const valid = validatePlan({ protect: [2], cuts: [{ from: 1, through: 3, summary: 'short' }] }, items, 4)
   assert.equal(valid.cuts.length, 1)
@@ -210,6 +224,7 @@ async function main() {
     seq: event.seq,
     role: event.type === 'tool/result' ? 'tool' : event.type === 'user/message' ? 'user' : 'assistant',
     human: event.type === 'user/message',
+    prunable: true,
     chars: 100,
   }))
   const widened = normalizeCuts([{ from: 1, through: 2, summary: 's', protectedSeqs: [] }], pairItems, pairSession, 5)
@@ -221,6 +236,48 @@ async function main() {
     { from: 3, through: 3, summary: 't', protectedSeqs: [] },
   ], pairItems, pairSession, 5)
   assert.equal(overlapping.length, 1)
+
+  // DSH 0.3: system/developer context occupies surface seqs but must never be
+  // shadowed by a pruning replacement.
+  const guardedSession = fakeSession('session-guarded', cwd)
+  addUser(guardedSession, 'go', true)
+  const systemEvent = addSystemContext(guardedSession, 'system policy')
+  const guardedAssistant = addAssistant(guardedSession, 'answer')
+  const guardedRender = renderSurfaceItems(guardedSession, {})
+  const systemItem = guardedRender.items.find(item => item.seq === systemEvent.seq)
+  assert.equal(systemItem.prunable, false)
+  assert.match(guardedRender.text, /protected system surface context/)
+  assert.equal(validatePlan(
+    { cuts: [{ from: 1, through: 2, summary: 'x' }] },
+    guardedRender.items,
+    3,
+  ).cuts.length, 0)
+  assert.equal(validatePlan(
+    { cuts: [{ from: 2, through: 2, summary: 'x' }] },
+    guardedRender.items,
+    3,
+  ).cuts.length, 1)
+  await assert.rejects(
+    publishPlan({
+      session: guardedSession,
+      plan: {
+        cuts: [{
+          from: 1,
+          through: 2,
+          summary: 'x',
+          protectedSeqs: [],
+          seqs: [systemEvent.seq, guardedAssistant.seq],
+          originalChars: 100,
+        }],
+      },
+      config,
+      cwd,
+      state: {},
+      meter: undefined,
+      notesDir,
+    }),
+    /protected surface node/,
+  )
 
   // Fake model: curator writes one note; pruner cuts indices 1..2.
   let calls = 0
