@@ -274,7 +274,7 @@ export function apply(ctx, config) {
     } catch (error) {
       ctx.logger?.warn?.(`[dsh-context-manager] advice injection failed: ${error?.message ?? String(error)}`)
     }
-    if (payload.step > 1 && resolved.stepCadenceMs > 0) {
+    if (resolved.stepCadenceMs > 0) {
       // Long turns cross the maintenance thresholds mid-run; the pass only
       // prepares state and publishing still happens at a later pre-step.
       void runtime.stepCadence(session.header.id, payload.step).catch(() => {})

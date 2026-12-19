@@ -17,6 +17,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   pruner omit `maxTokens` unless explicitly configured, so the adapter and
   provider/model determine the supported output limit instead of a plugin
   truncation point.
+- The adviser cadence now counts real model steps across turns. DSH's
+  per-turn `step` restarts at 1, so the old comparison with a persisted
+  `adviserStep` could stop advising after a long turn. Adviser passes are
+  counted in process memory and reset after each pass.
 
 ## [0.2.4] - 2026-12-18
 
