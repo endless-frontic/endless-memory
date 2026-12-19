@@ -13,6 +13,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   OpenCode Go require it and otherwise reject background calls with
   `MissingSessionID` (HTTP 400). This makes automatic notes, advice and pruning
   work on the same provider route as the agent's own conversation.
+- Background output caps are now unset by default: the curator, adviser and
+  pruner omit `maxTokens` unless explicitly configured, so the adapter and
+  provider/model determine the supported output limit instead of a plugin
+  truncation point.
 
 ## [0.2.4] - 2026-12-18
 

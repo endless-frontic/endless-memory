@@ -181,8 +181,8 @@ Example profile patch (`$DSH_HOME/profiles/web/cordis.patch.yml`):
 | `provider` | session default | Auxiliary model provider; must be set together with `model`. |
 | `model` | session default | Auxiliary model id; must be set together with `provider`. |
 | `reasoningEffort` | provider default | Explicit reasoning effort; otherwise `off` when the provider offers it. |
-| `curatorMaxOutputTokens` | `8000` | Curator output cap. |
-| `prunerMaxOutputTokens` | `8000` | Pruner output cap. |
+| `curatorMaxOutputTokens` | unset | Optional explicit curator output cap; unset lets the adapter and provider/model determine the output limit. |
+| `prunerMaxOutputTokens` | unset | Optional explicit pruner output cap; unset lets the adapter and provider/model determine the output limit. |
 | `requestTimeoutMs` | `300000` | Deadline for one auxiliary model call. |
 | `maxTranscriptBytes` | `120000` | Curator input snapshot bound. |
 | `maxPruneInputBytes` | `400000` | Pruner input snapshot bound. |
@@ -193,7 +193,7 @@ Example profile patch (`$DSH_HOME/profiles/web/cordis.patch.yml`):
 | `idleDelayMs` | `15000` | Debounce after `turn/end`. |
 | `stepCadenceMs` | `60000` | Mid-run cadence check interval; `0` disables. |
 | `adviserEverySteps` | `8` | Run one adviser pass every N steps; `0` disables. |
-| `adviserMaxOutputTokens` | `1200` | Adviser output cap. |
+| `adviserMaxOutputTokens` | unset | Optional explicit adviser output cap; unset lets the adapter and provider/model determine the output limit. |
 | `adviserTranscriptBytes` | `24000` | Adviser input transcript cap. |
 | `adviserMaxItems` | `30` | Most recent surface items shown to the adviser. |
 | `retryDelayMs` | `300000` | Backoff after a failed background pass. |
