@@ -8,6 +8,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Stale adviser feedback no longer replays: state writers used by the curator,
+  pruning preparation and hold accounting now re-read state under the session
+  lock instead of writing back a pre-LLM-call snapshot, and a fingerprint
+  already present in the session log is treated as delivered even if the state
+  marker was overwritten. Adviser advice is also conservative by default:
+  silence unless a current, actionable problem is visible, no repetition of
+  active advice, and the default cadence is 16 steps.
 - Background curator, adviser and pruner model calls now carry the owning
   session id in `GenerateOptions.sessionId`. Session-routed providers such as
   OpenCode Go require it and otherwise reject background calls with

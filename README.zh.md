@@ -179,7 +179,7 @@ profile patch 示例（`$DSH_HOME/profiles/web/cordis.patch.yml`）：
 | `maxNotesForCurator` | `60` | 一次 curator 提示中包含的笔记数量。 |
 | `idleDelayMs` | `15000` | `turn/end` 之后的防抖时间。 |
 | `stepCadenceMs` | `60000` | 运行中途的节拍检查间隔；`0` 表示禁用。 |
-| `adviserEverySteps` | `8` | 每 N 步执行一次 adviser；`0` 表示禁用。 |
+| `adviserEverySteps` | `16` | 每 N 步执行一次 adviser；`0` 表示禁用。 |
 | `adviserMaxOutputTokens` | `1200` | adviser 输出上限。 |
 | `adviserTranscriptBytes` | `24000` | adviser 输入转录上限。 |
 | `adviserMaxItems` | `30` | 展示给 adviser 的最近表面项数量。 |
@@ -220,7 +220,7 @@ Endless Context Manager 处理的是会话中模型可见的历史。在敏感�
 
 - **模型调用。** curator、adviser 与 pruner 会把被截断的会话内容（最近的消息、工具
   输出以及笔记内容）发送给**配置的模型 provider**。后台调用有三类：笔记维护、
-  adviser 主张以及裁剪计划。**adviser 默认开启**（`adviserEverySteps: 8`）；
+  adviser 主张以及裁剪计划。**adviser 默认开启**（`adviserEverySteps: 16`）；
   curator 与 pruner 在各自配置的阈值处运行。设置 `adviserEverySteps: 0` 可停止
   adviser 调用，设置 `enabled: false` 可停止所有后台调用。插件不运行自己的服务器，
   也不会向任何地方发送遥测、分析或崩溃数据。设置 `provider` / `model` 可把这些调用

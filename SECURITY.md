@@ -37,7 +37,7 @@ provider** for three kinds of auxiliary call:
 The plugin runs no server of its own and sends no telemetry, analytics, or crash
 data anywhere. Network access is limited to the DSH model provider configuration
 already present in the profile. **The adviser is enabled by default**
-(`adviserEverySteps: 8`); the curator and pruner run at their configured
+(`adviserEverySteps: 16`); the curator and pruner run at their configured
 thresholds. `adviserEverySteps: 0` stops adviser calls and `enabled: false`
 disables the plugin for every session.
 

@@ -192,7 +192,7 @@ Example profile patch (`$DSH_HOME/profiles/web/cordis.patch.yml`):
 | `maxNotesForCurator` | `60` | Notes included in one curator prompt. |
 | `idleDelayMs` | `15000` | Debounce after `turn/end`. |
 | `stepCadenceMs` | `60000` | Mid-run cadence check interval; `0` disables. |
-| `adviserEverySteps` | `8` | Run one adviser pass every N steps; `0` disables. |
+| `adviserEverySteps` | `16` | Run one adviser pass every N steps; `0` disables. |
 | `adviserMaxOutputTokens` | unset | Optional explicit adviser output cap; unset lets the adapter and provider/model determine the output limit. |
 | `adviserTranscriptBytes` | `24000` | Adviser input transcript cap. |
 | `adviserMaxItems` | `30` | Most recent surface items shown to the adviser. |
@@ -236,7 +236,7 @@ enabling it on sensitive work.
 - **Model calls.** The curator, adviser, and pruner send truncated session content
   (recent messages, tool output, and note contents) to the **configured model
   provider**. Three kinds of background call exist: note curation, adviser claims,
-  and pruning plans. **The adviser is on by default** (`adviserEverySteps: 8`);
+  and pruning plans. **The adviser is on by default** (`adviserEverySteps: 16`);
   the curator and pruner run at their configured thresholds. Set
   `adviserEverySteps: 0` to stop adviser calls, or `enabled: false` to stop all
   background calls. The plugin runs no server of its own, and sends no telemetry,

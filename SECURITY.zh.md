@@ -33,7 +33,7 @@ Endless Context Manager 读取当前会话中模型可见的历史及其笔记�
 
 插件不运行自己的服务器，也不会向任何地方发送遥测、分析或崩溃数据。网络访问仅限于
 profile 中已存在的 DSH 模型 provider 配置。**adviser 默认启用**
-（`adviserEverySteps: 8`）；curator 与 pruner 在各自配置的阈值处运行。
+（`adviserEverySteps: 16`）；curator 与 pruner 在各自配置的阈值处运行。
 `adviserEverySteps: 0` 会停止 adviser 调用，`enabled: false` 会为所有会话禁用插件。
 
 写入磁盘的数据，其内容应被视为与会话本身同等敏感：
