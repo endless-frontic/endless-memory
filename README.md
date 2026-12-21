@@ -175,7 +175,7 @@ Example profile patch (`$DSH_HOME/profiles/web/cordis.patch.yml`):
 | `maintenanceRatio` | `0.125` | New-token fraction of the window for a curator pass. |
 | `pruneNewRatio` | `0.25` | New-token fraction of the window for pruning. |
 | `pruneLivingRatio` | `0.70` | Total-token fraction of the window for pruning. |
-| `holdRatio` | `0.78` | At `agent/pre-step`, hold the request and prune when the surface is already at this fraction. |
+| `holdRatio` | `0.78` | At `agent/pre-step`, prune when the surface is already at this fraction. If maintenance is running, the guard defers instead of stalling the request. |
 | `tailRatio` | `0.25` | Newest surface fraction never cut. |
 | `contextWindowFallback` | `262144` | Window used when the token meter has no projection. |
 | `provider` | session default | Auxiliary model provider; must be set together with `model`. |
@@ -202,10 +202,12 @@ Example profile patch (`$DSH_HOME/profiles/web/cordis.patch.yml`):
 Thresholds are fractions of the model's usable context window. The defaults are
 deliberately below native compaction (`thresholdRatio = 0.8` in
 `compaction-basic`) so pruning takes the threshold first. `holdRatio = 0.78` is
-the hard guard: at `agent/pre-step` the next model request is held while a plan is
-prepared or published, and released once the surface shrinks. Any `compaction/*`
-session event makes the plugin log a warning, because it means pruning did not
-take the threshold first.
+the guard: at `agent/pre-step` the next model request is held while a plan is
+prepared or published, and released once the surface shrinks. If a maintenance
+pass is already marked running, the guard defers rather than waiting on that
+pass's lock, so a slow model call cannot stall the pre-step; native compaction
+may then take the first move. Any `compaction/*` session event makes the plugin
+log a warning, because it means pruning did not take the threshold first.
 
 ## Storage
 
