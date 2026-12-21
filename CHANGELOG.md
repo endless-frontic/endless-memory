@@ -19,9 +19,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   fingerprint attribute, ignoring merely similar text in tool output or a newer
   advice's `supersedes:` line, and pending-advice reads and marker repairs run
   under the session lock. The adviser prompt distinguishes delivered from staged
-  advice and uses no research-specific terminology. Delivery is deferred while
-  a background maintenance pass is running, so the next model request never
-  waits for a slow curator, adviser or pruning call.
+  advice and uses no research-specific terminology. Advice delivery, pending-plan
+  publication and the hold guard defer while a marked maintenance pass runs, and
+  manual `/compact`, `/contextmanager curate` and `/prune` paths set the same
+  running marker. The delivered marker is repaired in both directions against
+  the session log, advice text cannot smuggle a raw advice frame tag, pruning
+  guidance is task-neutral, and a successful automatic pass clears the stale
+  runtime error. `scripts/verify-advice-boundary.mjs` covers these locks and
+  marker cases.
 - Background curator, adviser and pruner model calls now carry the owning
   session id in `GenerateOptions.sessionId`. Session-routed providers such as
   OpenCode Go require it and otherwise reject background calls with

@@ -379,6 +379,7 @@ dependency; the package root declares `"type": "module"`.
 ```sh
 node scripts/smoke.mjs                  # offline mechanism smoke test (fake session + stub model)
 node scripts/verify-step-boundary.mjs   # publish-boundary invariant
+node scripts/verify-advice-boundary.mjs # advice marker, tag-escaping and lock-deferral checks
 node scripts/check-surface.mjs <session.v4.jsonl.zstd>   # stored-session protocol check
 node scripts/inspect-render.mjs <session.v4.jsonl.zstd>  # render pipeline inspection
 npm pack --dry-run --json               # inspect the published file list
@@ -390,7 +391,9 @@ write/read, plan validation, tool-pair preservation, background curation, plan
 preparation and publication, deferral while a tool call is unanswered, and the
 checkpoint/token baseline. `verify-step-boundary.mjs` pins the publish invariant:
 `atSafeBoundary` is false exactly while a tool call has no result, and
-`publishPlan` appends nothing then.
+`publishPlan` appends nothing then. `verify-advice-boundary.mjs` pins the
+advice-delivery and maintenance-lock boundaries, including stale-marker repair
+and the manual-maintenance running marker.
 
 ## License
 
@@ -399,6 +402,10 @@ MIT. See [LICENSE](LICENSE).
 ## Optional frozen profiles
 
 Set the following environment variables before starting a new DSH process with the two matching Endless packages installed. Leave ENDLESS_PROFILE unset for normal desktop behavior.
+
+The `profiles/` implementations are frozen benchmark snapshots retained for
+reproducibility; the default context-manager path is the supported live path
+and carries the advice-delivery and lock fixes described above.
 
 - ENDLESS_PROFILE selects memory (stable Memory only), skill (V12 Skill only), or both (V12 joint Memory and Skill). Explicit profile selection overrides the initial skill toggle. Use a dedicated profile and keep the selected plugins enabled.
 - ENDLESS_SUITE selects math, broken, tcs or prl. The first two use the same library. PRL uses a dedicated research instruction.
