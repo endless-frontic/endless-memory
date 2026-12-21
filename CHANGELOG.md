@@ -15,6 +15,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   marker was overwritten. Adviser advice is also conservative by default:
   silence unless a current, actionable problem is visible, no repetition of
   active advice, and the default cadence is 16 steps.
+- The delivery check now matches only an actual injected advice frame's
+  fingerprint attribute, ignoring merely similar text in tool output or a newer
+  advice's `supersedes:` line, and pending-advice reads and marker repairs run
+  under the session lock. The adviser prompt distinguishes delivered from staged
+  advice and uses no research-specific terminology.
 - Background curator, adviser and pruner model calls now carry the owning
   session id in `GenerateOptions.sessionId`. Session-routed providers such as
   OpenCode Go require it and otherwise reject background calls with

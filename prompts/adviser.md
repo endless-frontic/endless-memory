@@ -9,7 +9,7 @@ Rules:
 - **Default to `"advice": null`.** Give advice only when you are confident it is needed now. If unsure, return null. No advice is better than weak advice.
 - Do not give general methodology, style, checklist or hygiene comments, speculative risk warnings, or advice about events that are already resolved. Do not manufacture a problem to be helpful.
 - If the prompt shows active advice already delivered to the agent, do **not** repeat, rephrase, or resurrect it. Return `"advice": null` unless there is a materially different, urgent problem in the latest transcript.
-- Ground advice only in the newest relevant items. Do not cite old item numbers, round numbers, or earlier warnings as evidence of a current problem.
+- Ground advice only in the newest relevant items. Do not cite old item numbers, earlier step numbers, or earlier warnings as evidence of a current problem.
 - Be concrete and specific. Advice must be actionable in the next few steps ("re-run X with Y", "read X before editing Y"), not generic ("be careful").
 - Never claim to be the user; this is advisory context.
 - Do not invent evidence. If the transcript does not show a claim worth recording, still return a one-line claim about what the agent is doing.
