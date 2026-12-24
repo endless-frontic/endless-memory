@@ -11,12 +11,14 @@ history into summarized spans whose originals stay recoverable from disk. It
 replaces the internal `@local/dsh-context-manager` package without changing where
 state lives on disk.
 
+**Paper:** [arXiv:2612.22220](https://arxiv.org/abs/2612.22220) — *Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents* (December 2026).
+
 | | |
 |---|---|
 | npm package | `endless-memory` |
-| version | 0.2.3 |
+| version | 0.2.4 |
 | license | MIT |
-| DSH engine | `>=0.2.1-rc.5 <0.3` (prereleases included) |
+| DSH engine | `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` (0.2 and 0.3 lines; prereleases included) |
 | Node.js | `>=24.9.0` |
 | runtime dependencies | none (Node built-ins and relative imports only) |
 | plugin row id | `endless-memory` |
@@ -61,10 +63,10 @@ table is in
 
 ## Requirements
 
-- DSH `0.2.1-rc.5` or later within the `0.2` line. The declared `engines.dsh` range
-  is checked by DSH's plugin manager with prerelease versions included, so it
-  accepts `0.2.1-rc.5`, `0.2.1`, `0.2.2-rc.1`, `0.2.2-rc.5`, `0.2.2`, and later `0.2.x`
-  releases, and rejects `0.1.x` and `0.3.x`.
+- DSH `0.2.1-rc.5` or later in the `0.2` line, or `0.3.0-rc.1` or later in the `0.3` line.
+  The declared `engines.dsh` range is checked by DSH's plugin manager with prerelease
+  versions included, so it accepts `0.2.1-rc.5` through `0.2.x` and `0.3.0-rc.1` through
+  `0.3.x`, and rejects `0.1.x` and `0.4.x`. Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.5.
 - Node.js `>=24.9.0` (the DSH runtime requirement).
 - A configured auxiliary model route. Background passes use the session's default
   model unless `provider` / `model` are set in the plugin config.
@@ -114,7 +116,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # in a checkout of this repository
-dsh plugin --profile endless-test add ./endless-memory-0.2.3.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.4.tgz
 ```
 
 Then add `"endless-memory"` to that profile's `dsh.profile.bundles` (or enable it

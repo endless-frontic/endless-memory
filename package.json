@@ -1,6 +1,6 @@
 {
   "name": "endless-memory",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Session-scoped long-horizon memory for DeepSeek Harness: editable Markdown notes, background curation and advice, and reversible context pruning with recoverable archives.",
   "keywords": [
     "dsh",
@@ -12,7 +12,10 @@
     "long-horizon",
     "notes",
     "pruning",
-    "pruning-archive"
+    "pruning-archive",
+    "context-manager",
+    "context-pruning",
+    "compaction"
   ],
   "license": "MIT",
   "type": "module",
@@ -36,7 +39,7 @@
     "profiles/**"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3",
+    "dsh": ">=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
     "node": ">=24.9.0"
   },
   "repository": {

@@ -4,6 +4,15 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-24
+
+### Changed
+
+- Added DSH 0.3 compatibility: `engines.dsh` now accepts `0.2.1-rc.5` through `0.2.x` and
+  `0.3.0-rc.1` through `0.3.x` (`>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`); tested on DSH
+  0.2.2-rc.5 and 0.3.0-rc.5.
+- Added the arXiv technical-report link and discovery keywords. No user-facing behavior change.
+
 ## [0.2.3] - 2026-12-14
 
 ### Added
