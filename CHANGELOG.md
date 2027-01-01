@@ -4,6 +4,14 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5] - 2027-01-01
+
+### Changed
+
+- Added DSH 0.4 support: `engines.dsh` now also accepts `0.4.0-rc.2` through `0.4.x`
+  (`|| >=0.4.0-rc.2 <0.5.0-0`); tested on DSH 0.4.0-rc.2 (clean install, web UI, API routes,
+  frozen profiles, search-tool toggle). Existing DSH 0.2 / 0.3 support is unchanged.
+
 ## [0.2.4] - 2026-12-24
 
 ### Changed
