@@ -16,7 +16,7 @@ state lives on disk.
 | | |
 |---|---|
 | npm package | `endless-memory` |
-| version | 0.2.5 |
+| version | 0.2.6 |
 | license | MIT |
 | DSH engine | `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0` (0.2, 0.3 and 0.4 lines; prereleases included) |
 | Node.js | `>=24.9.0` |
@@ -117,7 +117,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # in a checkout of this repository
-dsh plugin --profile endless-test add ./endless-memory-0.2.5.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.6.tgz
 ```
 
 Then add `"endless-memory"` to that profile's `dsh.profile.bundles` (or enable it

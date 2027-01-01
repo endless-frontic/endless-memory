@@ -15,7 +15,7 @@
 | | |
 |---|---|
 | npm 包 | `endless-memory` |
-| 版本 | 0.2.5 |
+| 版本 | 0.2.6 |
 | 许可证 | MIT |
 | DSH 引擎 | `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`（0.2、0.3 与 0.4 系列；含预发布版本） |
 | Node.js | `>=24.9.0` |
@@ -106,7 +106,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # 在本仓库的一个检出目录中
-dsh plugin --profile endless-test add ./endless-memory-0.2.5.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.6.tgz
 ```
 
 然后在该 profile 的 `dsh.profile.bundles` 中加入 `"endless-memory"`（或在 Plugins

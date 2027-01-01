@@ -238,7 +238,7 @@ export function registerRoutes(ctx, getRuntime) {
   const disposers = []
   for (const action of actions) {
     try {
-      disposers.push(ctx.webServer.register({ kind: 'exact', path: `${PREFIX}/${action}`, handler }))
+      disposers.push(ctx.webServer.register({ kind: 'exact', path: `${PREFIX}/${action}`, auth: 'required', handler }))
     } catch (error) {
       // An earlier instance still owns this exact path; its handler resolves the
       // same live runtime, so the endpoint keeps working across reloads.
